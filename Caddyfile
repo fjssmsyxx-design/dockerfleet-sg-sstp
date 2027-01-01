@@ -1,0 +1,20 @@
+{
+	auto_https off
+	admin off
+}
+
+:{$PORT:8080} {
+	@ws path /us /us/*
+	handle @ws {
+		reverse_proxy 127.0.0.1:10086
+	}
+	handle /health {
+		respond "ok" 200
+	}
+	handle / {
+		respond "ok" 200
+	}
+	handle {
+		respond "not found" 404
+	}
+}
